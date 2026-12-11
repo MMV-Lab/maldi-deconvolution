@@ -21,10 +21,11 @@ lives in the `maldi_deconv` package under `src/`.
   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
   ```
 
-- **Java (JDK 11 or newer)**, only for `nb_registration.py`. Microscopy images
-  are read with Bio-Formats (`bioio-bioformats`), which runs on the JVM. The
-  first time it is used it downloads the Bio-Formats jars from Maven Central,
-  so that first run needs internet access. Check with `java -version`.
+- **Internet access on the first run of `nb_registration.py`.** Microscopy
+  images are read with Bio-Formats (`bioio-bioformats`), which runs on the JVM.
+  You do not need to install Java or Maven: on first use `bioio-bioformats`
+  downloads a Java runtime and the Bio-Formats jars into a local cache, and
+  later runs reuse them.
 
 ## Installation
 
