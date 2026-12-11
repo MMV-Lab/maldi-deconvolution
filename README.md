@@ -38,6 +38,22 @@ uv sync
 `uv sync` creates `.venv/` and installs the dependencies together with the
 `maldi_deconv` package (editable), so the notebooks work from any directory.
 
+### Without uv
+
+If you would rather use plain pip, you need Python 3.13 or newer.
+`requirements.txt` pins the same versions as `uv.lock`. Run these from the
+repository root:
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt  # also installs maldi_deconv (editable)
+```
+
+After that, leave out the `uv run` prefix in the commands below (for example
+`marimo edit notebooks`). To update `requirements.txt` after changing
+dependencies, run `uv export --no-dev --no-hashes -o requirements.txt`.
+
 ## Running the notebooks
 
 ```bash
