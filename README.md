@@ -83,6 +83,7 @@ hardcoded to a particular machine.
 |---|---|
 | `nb_registration.py` | Landmark + intensity-based registration of a MALDI store to a microscopy image (RGB H&E or fluorescence). Landmarks can be saved to / loaded from JSON. Writes the registered MALDI and reference stores. |
 | `nb_post_reg.py` | Evaluates a registration from `nb_registration.py`: m/z–reference correlation, mask/ROI-based metrics (ROC/PR, boundary F1, Hausdorff), radial and edge profiles, LSF FWHM — raw vs. deconvolved. |
+| `nb_nuclei_mz.py` | Segments nuclei/cytoplasm in a registered fluorescence image and ranks m/z values by nuclear vs. cytoplasmic localisation; exports CSV/HTML. |
 | `nb_metrics.py` | No-reference and comparison metrics for deconvolution quality (sharpness, Gini, FRC, decorrelation, residuals, iteration sweep). |
 
 ### Instrument characterisation and figures
