@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies (locked)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check
+      - name: Check notebooks
+        run: uv run marimo check notebooks/*.py
+      - name: Import package modules
+        run: |
+          uv run python -c "import importlib, pkgutil, maldi_deconv; [importlib.import_module(f'maldi_deconv.{m.name}') for m in pkgutil.iter_modules(maldi_deconv.__path__)]"
